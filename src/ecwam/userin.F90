@@ -134,7 +134,8 @@ SUBROUTINE USERIN (IFORCA, LWCUR)
      &            LBIWBK   ,                                            &
      &            IREFRA   ,IPROPAGS ,IASSI    ,                        &
      &            NENSFNB  ,NTOTENS  ,NSYSNB   ,NMETNB   ,CDATEA   ,    &
-     &            YCLASS   ,YEXPVER  ,L4VTYPE  ,LFRSTFLD ,LALTAS   ,    &
+     &            YCLASS   ,YEXPVER  ,L4VTYPE  ,LNOFGOUT ,LFRSTFLD ,    &
+     &            LALTAS   ,                                            &
      &            LSARAS   ,LSARINV  ,ISTREAM  ,NLOCGRB  ,NCONSENSUS,   &
      &            NDWD     ,NMFR     ,NNCEP    ,NUKM     ,IREFDATE ,    &
      &            LGUST    ,LADEN    ,LSUBGRID ,LLSOURCE ,              &

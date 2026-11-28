@@ -75,7 +75,7 @@ SUBROUTINE WAMODEL (NADV, LINIONLY, LFRSTRST, LDSTOP, LDWRRE, BLK2GLO,&
      &                      CDATER   ,CDATES   ,CDTINTT  ,IDELPRO  ,IDELT    ,    &
      &                      IDELWI   ,IREST    ,IDELRES  ,IDELINT  ,              &
      &                      CDTBC    ,IDELBC   ,                                  &
-     &                      IASSI    ,MARSTYPE ,                                  &
+     &                      IASSI    ,MARSTYPE ,LNOFGOUT ,                        &
      &                      LLSOURCE ,LANAONLY ,LFRSTFLD ,IREFDATE, LUPDATE_GPU_GLOBALS
       USE YOWSPEC, ONLY   : NBLKS    ,NBLKE, MIJ
       USE YOWTEST  , ONLY : IU06
@@ -427,8 +427,10 @@ IF (LHOOK) CALL DR_HOOK('WAMODEL',0,ZHOOK_HANDLE)
               IF (LHOOK) CALL DR_HOOK('DATA_OFFLOAD',1,ZHOOK_HANDLE_DATA_OFFLOAD)
 #endif
 
-              CALL OUTSPEC(VARS_4D%FL1, FF_NOW)
-              LLFLUSH = .TRUE.
+              IF (.NOT.(LNOFGOUT .AND. MARSTYPE == 'fg')) THEN
+                CALL OUTSPEC(VARS_4D%FL1, FF_NOW)
+                LLFLUSH = .TRUE.
+              ENDIF
 
               MARSTYPE=MARSTYPEBAK
 
@@ -535,9 +537,11 @@ IF (LHOOK) CALL DR_HOOK('WAMODEL',0,ZHOOK_HANDLE)
           ENDIF
 
           IF (LHOOK) CALL DR_HOOK('IO_TIME',0,ZHOOK_HANDLE_IO)
-          CALL OUTWINT(BOUT)
+          IF (.NOT.(LNOFGOUT .AND. MARSTYPE == 'fg')) THEN
+            CALL OUTWINT(BOUT)
+            LLFLUSH = .TRUE.
+          ENDIF
           IF (LHOOK) CALL DR_HOOK('IO_TIME',1,ZHOOK_HANDLE_IO)
-          LLFLUSH = .TRUE.
 
           MARSTYPE=MARSTYPEBAK
 

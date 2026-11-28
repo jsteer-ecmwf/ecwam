@@ -104,7 +104,8 @@
      &            LBIWBK   ,                                            &
      &            IREFRA   ,IPROPAGS ,IASSI    ,                        &
      &            NENSFNB  ,NTOTENS  ,NSYSNB   ,NMETNB   ,CDATEA   ,    &
-     &            YCLASS   ,YEXPVER  ,L4VTYPE  ,LFRSTFLD ,LALTAS   ,    &
+     &            YCLASS   ,YEXPVER  ,L4VTYPE  ,LNOFGOUT ,LFRSTFLD ,    &
+     &            LALTAS   ,                                            &
      &            LSARAS   ,LSARINV  ,ISTREAM  ,NLOCGRB  ,NCONSENSUS,   &
      &            NDWD     ,NMFR     ,NNCEP    ,NUKM     ,IREFDATE ,    &
      &            LGUST    ,LADEN    ,LSUBGRID ,LLSOURCE ,LNSESTART,    &
@@ -207,7 +208,7 @@
      &   NGRIB_VERSION,                                                 &
      &   NENSFNB, NTOTENS, NSYSNB, NMETNB,                              &
      &   LWCOU, LWCOUAST, LNOCDIN, LODBRALT,                            &
-     &   LALTCOR, L4VTYPE, LFRSTFLD, LALTAS, LSARAS, LSARINV, XKAPPA2,  &
+     &   LALTCOR, L4VTYPE, LNOFGOUT, LFRSTFLD, LALTAS, LSARAS, LSARINV, XKAPPA2,  &
      &   IBUFRSAT, CSATNAME,                                            &
      &   SWAMPWIND, SWAMPWIND2, SWAMPCIFR, SWAMPCITH,                   &
      &   DTNEWWIND, LTURN90,                                            &
@@ -400,6 +401,8 @@
 !              It was implemented when the ERS altimeters were used in operation.
 !              We has since then gone for an overall bias correction scheme and so by default this will not be used.. 
 !     L4VTYPE: IF TRUE THEN MARS TYPE 4V IS USED INSTEAD OF FG.
+!     LNOFGOUT: IF TRUE THEN NO OUTPUT OF MARS TYPE FG IS PRODUCED
+!               (INTEGRATED PARAMETERS AND SPECTRA). DEFAULT IS FALSE.
 !     LFRSTFLD: IF TRUE THEN INITIAL INTEGRATED PARAMETER FIELDS WILL
 !               OUTPUT PROVIDED THEY WERE NOT INPUT.
 !     XKAPPA2: KAPPA2 PARAMETER USED IN THE FORMULA FOR THE
@@ -663,6 +666,8 @@
       ENDDO
 
       L4VTYPE   = .FALSE. 
+
+      LNOFGOUT  = .FALSE.
 
       LFRSTFLD  = .FALSE.
 
