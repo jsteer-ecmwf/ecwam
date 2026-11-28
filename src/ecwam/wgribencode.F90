@@ -72,6 +72,7 @@ SUBROUTINE WGRIBENCODE ( IU06, ITEST, &
       USE PARKIND_WAVE, ONLY : JWIM, JWRB, JWRU
 
       USE YOWGRIBHD, ONLY : NTRG2TMPD, NTRG2TMPP, LLRSTGRIBPARAM
+      USE YOWSTAT  , ONLY : LWINOFF0
 
       USE YOWGRIB  , ONLY : IGRIB_GET_VALUE, IGRIB_SET_VALUE, JPGRIB_SUCCESS
       USE YOMHOOK  , ONLY : LHOOK, DR_HOOK, JPHOOK
@@ -342,11 +343,16 @@ SUBROUTINE WGRIBENCODE ( IU06, ITEST, &
               CALL DIFDATE(CDATE2,CDATE1,NWINOFF)
               NWINOFF=NWINOFF/3600
             ELSE
-!             this only works for 12 hour analysis windows !!!1
-              IF (IH2+3 == 12 ) THEN
+              IF ( LWINOFF0 ) THEN
+!               no 4DVAR window: use a constant offset of 0 for all times
                 NWINOFF=0
               ELSE
-                NWINOFF=12-MOD(IH2+3,12)
+!               this only works for 12 hour analysis windows !!!1
+                IF (IH2+3 == 12 ) THEN
+                  NWINOFF=0
+                ELSE
+                  NWINOFF=12-MOD(IH2+3,12)
+                ENDIF
               ENDIF
               IF ( ITABPAR == 140251 .AND. IGRIB_VERSION == 1 ) THEN
                 CALL IGRIB_SET_VALUE(IGRIB_HANDLE,'localFlag',4)

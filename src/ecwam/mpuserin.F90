@@ -104,7 +104,8 @@
      &            LBIWBK   ,                                            &
      &            IREFRA   ,IPROPAGS ,IASSI    ,                        &
      &            NENSFNB  ,NTOTENS  ,NSYSNB   ,NMETNB   ,CDATEA   ,    &
-     &            YCLASS   ,YEXPVER  ,L4VTYPE  ,LNOFGOUT ,LFRSTFLD ,    &
+     &            YCLASS   ,YEXPVER  ,L4VTYPE  ,LNOFGOUT ,LWINOFF0 ,    &
+     &            LFRSTFLD ,                                            &
      &            LALTAS   ,                                            &
      &            LSARAS   ,LSARINV  ,ISTREAM  ,NLOCGRB  ,NCONSENSUS,   &
      &            NDWD     ,NMFR     ,NNCEP    ,NUKM     ,IREFDATE ,    &
@@ -208,7 +209,7 @@
      &   NGRIB_VERSION,                                                 &
      &   NENSFNB, NTOTENS, NSYSNB, NMETNB,                              &
      &   LWCOU, LWCOUAST, LNOCDIN, LODBRALT,                            &
-     &   LALTCOR, L4VTYPE, LNOFGOUT, LFRSTFLD, LALTAS, LSARAS, LSARINV, XKAPPA2,  &
+     &   LALTCOR, L4VTYPE, LNOFGOUT, LWINOFF0, LFRSTFLD, LALTAS, LSARAS, LSARINV, XKAPPA2,  &
      &   IBUFRSAT, CSATNAME,                                            &
      &   SWAMPWIND, SWAMPWIND2, SWAMPCIFR, SWAMPCITH,                   &
      &   DTNEWWIND, LTURN90,                                            &
@@ -403,6 +404,10 @@
 !     L4VTYPE: IF TRUE THEN MARS TYPE 4V IS USED INSTEAD OF FG.
 !     LNOFGOUT: IF TRUE THEN NO OUTPUT OF MARS TYPE FG IS PRODUCED
 !               (INTEGRATED PARAMETERS AND SPECTRA). DEFAULT IS FALSE.
+!     LWINOFF0: IF TRUE THEN THE OFFSET TO THE END OF THE 4DVAR WINDOW
+!               (MARS ANOFFSET) OF THE ANALYSIS IS SET TO 0 INSTEAD OF BEING
+!               DERIVED FROM THE ANALYSIS HOUR (12 HOUR WINDOWS ASSUMED).
+!               DEFAULT IS FALSE.
 !     LFRSTFLD: IF TRUE THEN INITIAL INTEGRATED PARAMETER FIELDS WILL
 !               OUTPUT PROVIDED THEY WERE NOT INPUT.
 !     XKAPPA2: KAPPA2 PARAMETER USED IN THE FORMULA FOR THE
@@ -668,6 +673,8 @@
       L4VTYPE   = .FALSE. 
 
       LNOFGOUT  = .FALSE.
+
+      LWINOFF0  = .FALSE.
 
       LFRSTFLD  = .FALSE.
 
