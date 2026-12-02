@@ -368,6 +368,17 @@ SUBROUTINE WGRIBENCODE ( IU06, ITEST, &
           ICLASS = 11
         ELSE
           ICLASS = 9
+          IF ( MARSTYPE == 'fc' .AND. LWINOFF0 ) THEN
+            CALL IGRIB_GET_VALUE(IGRIB_HANDLE,'stream',C12)
+            IF (C12(1:4) == 'ewla' .OR. C12(1:4) == 'lwwv') THEN
+!             The ewla and lwwv FDB schemas have an anoffset key for all the
+!             types. With no 4DVAR window (LWINOFF0) the offset is 0 for the
+!             forecasts as well as for the analysis.
+              NWINOFF=0
+              CALL IGRIB_GET_VALUE(IGRIB_HANDLE,'offsetToEndOf4DvarWindow',IDUM,KRET=IRET)
+              IF ( IRET == 0 ) CALL IGRIB_SET_VALUE(IGRIB_HANDLE,'offsetToEndOf4DvarWindow',NWINOFF)
+            ENDIF
+          ENDIF
         ENDIF
 
         CALL IGRIB_SET_VALUE(IGRIB_HANDLE,'type',ICLASS)
