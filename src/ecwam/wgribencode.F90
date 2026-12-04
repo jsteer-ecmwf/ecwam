@@ -368,20 +368,31 @@ SUBROUTINE WGRIBENCODE ( IU06, ITEST, &
           ICLASS = 11
         ELSE
           ICLASS = 9
-          IF ( MARSTYPE == 'fc' .AND. LWINOFF0 ) THEN
-            CALL IGRIB_GET_VALUE(IGRIB_HANDLE,'stream',C12)
-            IF (C12(1:4) == 'ewla' .OR. C12(1:4) == 'lwwv') THEN
-!             The ewla and lwwv FDB schemas have an anoffset key for all the
-!             types. With no 4DVAR window (LWINOFF0) the offset is 0 for the
-!             forecasts as well as for the analysis.
-              NWINOFF=0
-              CALL IGRIB_GET_VALUE(IGRIB_HANDLE,'offsetToEndOf4DvarWindow',IDUM,KRET=IRET)
-              IF ( IRET == 0 ) CALL IGRIB_SET_VALUE(IGRIB_HANDLE,'offsetToEndOf4DvarWindow',NWINOFF)
-            ENDIF
-          ENDIF
         ENDIF
 
         CALL IGRIB_SET_VALUE(IGRIB_HANDLE,'type',ICLASS)
+
+        IF ( ICLASS == 9 .AND. LWINOFF0 ) THEN
+!         The ewla and lwwv FDB schemas have an anoffset key for all the types.
+!         With no 4DVAR window (LWINOFF0) the offset is 0 for the forecasts as
+!         well as for the analysis. This is done after the type is set, so that
+!         the key is the one of the forecast type.
+          CALL IGRIB_GET_VALUE(IGRIB_HANDLE,'stream',C12)
+          IF (C12(1:4) == 'ewla' .OR. C12(1:4) == 'lwwv') THEN
+            NWINOFF=0
+!           As for type an above: PRESET_WGRIB_TEMPLATE sets localFlag=3 for the
+!           spectra (uncoupled mode), which removes offsetToEndOf4DvarWindow.
+            IF ( ITABPAR == 140251 .AND. IGRIB_VERSION == 1 ) THEN
+              CALL IGRIB_SET_VALUE(IGRIB_HANDLE,'localFlag',4)
+            ENDIF
+            CALL IGRIB_GET_VALUE(IGRIB_HANDLE,'offsetToEndOf4DvarWindow',IDUM,KRET=IRET)
+            IF ( IRET == 0 ) THEN
+              CALL IGRIB_SET_VALUE(IGRIB_HANDLE,'offsetToEndOf4DvarWindow',NWINOFF)
+            ELSE
+              WRITE(IU06,*)' WGRIBENCODE: NO offsetToEndOf4DvarWindow KEY FOR TYPE FC, IRET=',IRET
+            ENDIF
+          ENDIF
+        ENDIF
 
         IF (ICLASS /= 9 .AND. ICLASS /= 10 .AND. ICLASS /= 11 &
            .AND. ICLASS /= 6 .AND. IFCST > 0) THEN
